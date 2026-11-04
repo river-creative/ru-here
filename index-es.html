@@ -2954,7 +2954,7 @@
                    bBlueDeep:'#4a9fca', bWhite:'#9fb3c0' };
     function specialSession(e){
       var ink = e.ink || SP_INK[e.bubble] || '#fff';
-      return {t:e.t||'All day',m:(e.m!==undefined?e.m:0),end:(e.end!==undefined?e.end:1440),
+      return {t:e.t||'Todo el día',m:(e.m!==undefined?e.m:0),end:(e.end!==undefined?e.end:1440),
         title:e.title,venue:e.venue||'',evts:[e.title],groups:['special'],
         bubble:e.bubble,ink:ink,color:SP_COLOR[e.bubble]||ORG,route:e.route};
     }
@@ -3121,7 +3121,7 @@
           '<div style="font-size:12.5px;color:var(--sh-mut);margin-top:2px;">'+line+'</div>'+
           '<div style="display:flex;align-items:center;gap:10px;margin-top:12px;">'+
           '<div style="flex:1;height:6px;border-radius:3px;background:#2c2c31;"><div style="width:'+pct+'%;height:6px;border-radius:3px;background:'+live.color+';"></div></div>'+
-          '<span class="shMono" style="font-size:10.5px;">ends '+(live.approxEnd?'~ ':'')+fmtTime(live.end)+'</span></div>'+
+          '<span class="shMono" style="font-size:10.5px;">termina '+(live.approxEnd?'~ ':'')+fmtTime(live.end)+'</span></div>'+
           (route!==null?'<button class="shBtnOrg" data-route="'+route+'" data-from="'+((group.length>1?'':live.from)||'')+'" style="margin-top:12px;">Ver en el mapa</button>':'')+'</div>';
       } else if(next){
         html='<div style="display:flex;align-items:center;gap:8px;margin:16px 2px 8px;">'+
@@ -3163,7 +3163,7 @@
       if(!merged.length){
         var done=document.createElement('div');
         done.style.cssText='font-size:13px;color:var(--sh-dim);padding:4px 2px 2px;';
-        done.textContent='No more sessions today.';
+        done.textContent='No hay más sesiones hoy.';
         c.appendChild(done);
       }
       /* Home quick link — the RU Inquiry Form. The Student Handbook card lives in Menu. */
@@ -3188,12 +3188,10 @@
       (pw||c).appendChild(quickCard({title:'Petición de Beca', sub:'Solicite hoy y reciba $18,700+ en becas', pill:'Abrir', href:'https://revival.lpages.co/ru-scholarship-onethousand/',
         thumb:schThumb}));
       /* Tarjetas de hojas informativas — por fecha, la más próxima primero.
-         Reordene o elimine estas líneas cuando expiren. La tarjeta de Mejorar
-         Nuestro Campus se retiró tras su jornada del 16 de octubre. */
+         Ninguna está vigente ahora: Mejorar Nuestro Campus se retiró tras su
+         jornada del 16 de octubre y Faith Convention tras la semana del 18 al
+         25 de octubre. Agregue la siguiente con otro quickCard() abajo. */
       if(pw){ pw.style.display='flex'; pw.style.flexDirection='column'; pw.style.gap='10px'; }
-      (pw||c).appendChild(quickCard({title:'Faith Convention', sub:'Recordatorios y consejos para los estudiantes', pill:'Abrir',
-        onClick:function(){ if(window.__openHandout) window.__openHandout('mlc-tips-es.html','Faith Convention'); },
-        thumb:'<span style="background:linear-gradient(180deg,#17516f,#0f3952);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;"><span style="font-family:\'Fraunces\',Georgia,serif;font-weight:700;color:#fff;line-height:1;font-size:18px;letter-spacing:1px;margin-top:2px;">MLC</span><span style="font-family:ui-monospace,monospace;font-size:7.5px;letter-spacing:2px;color:var(--sh-org);line-height:1;margin-top:4px;">18-25</span></span>'}));
     }
 
     /* ---- Schedule screen ---- */
