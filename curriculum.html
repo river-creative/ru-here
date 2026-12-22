@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>River University · 2nd Quarter Curriculum 2026–2027</title>
+<title>River University · 3rd Quarter Curriculum 2026–2027</title>
 <meta name="theme-color" content="#0F3952">
-<meta name="description" content="Find your school, your year, and your week. 2nd Quarter class schedule for River University, 2026–2027.">
+<meta name="description" content="Find your school, your year, and your week. 3rd Quarter class schedule for River University, 2026–2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -368,7 +368,7 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <p class="eyebrow"><span>River University</span><span class="dot"></span><span>2nd Quarter</span><span class="dot"></span><span>Tampa Campus</span></p>
+    <p class="eyebrow"><span>River University</span><span class="dot"></span><span>3rd Quarter</span><span class="dot"></span><span>Tampa Campus</span></p>
     <h1>Master Curriculum<span class="year">2026 &ndash; 2027</span></h1>
     <p class="kicker">Pick your school, then your year. Every class you have this quarter &mdash; hour by hour, with the room and who&rsquo;s teaching it.</p>
   </div>
@@ -446,24 +446,29 @@
   };
 
   var RHB = "Dr. Rodney Howard-Browne";
+  var DVD = " (DVD)";
 
-  /* Shared Tuesday/Thursday core carried by every second-year track. */
+  /* Shared Tuesday/Thursday core carried by every second-year track (Faith II / The Love Walk / Christ the Healer). */
   function coreTR(room) {
     room = room || "CR 1";
     return [
-      { hr: 1, code: "THE251", name: "Women in Ministry", inst: "Dr. Debbie Rich", room: room },
-      { hr: 2, code: "BIB253", name: "Shaking the Nations", inst: RHB, room: room },
-      { hr: 3, code: "PTH130", name: "Missions", inst: "Ps. Julian Sutton", room: room },
-      { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: "Dr. Rodney Howard Browne", room: "ST B" }
+      { hr: 1, code: "THE228", name: "Faith II", inst: "Ps. Deanna Gilbert", room: room },
+      { hr: 2, code: "BIB230", name: "The Love Walk", inst: "Dr. Adonica Howard-Browne" + DVD, room: room },
+      { hr: 3, code: "THE112", name: "Christ the Healer", inst: "Ps. Shannon Gilbert", room: room },
+      { hr: 4, code: "BIB256", name: "Revival Studies Lab VII", inst: RHB + DVD, room: "ST B" }
     ];
+  }
+  /* Every second-year track closes M/W/F with the same lab. */
+  function labVII() {
+    return { hr: 4, code: "BIB256", name: "Revival Studies Lab VII", inst: RHB + DVD, room: "ST B" };
   }
   /* Shared third-year ministry operations block. */
   function opsMWF(room) {
-    return { hr: 4, code: "MP372", name: "Ministry Operations Lab", inst: "Housekeeping Team", room: room || "CR 4" };
+    return { hr: 4, code: "MP373", name: "Ministry Operations Lab", inst: "Mr. Denny Ludwig", room: room || "CR 4" };
   }
   function opsTR(name, code, room) {
-    return [{ hr: 0, code: code || "MIN302", name: name || "Ministry Operations II",
-              sub: "Runs across the day", inst: "Dr. Martha Cabrera", room: room || "CR 4" }];
+    return [{ hr: 0, code: code || "MIN303", name: name || "Ministry Operations III",
+              sub: "Runs across the day, 1st to 4th hour", inst: "Various Departments", room: room || "CR 4" }];
   }
 
   var YEAR_ONE = {
@@ -474,16 +479,16 @@
     notice: "Every first-year student sits together. Whatever school you enrolled in, your first year is the same schedule in ST B.",
     blocks: [
       { days: "M/W/F", rows: [
-        { hr: 1, code: "PSY101", name: "Personal Development", inst: "Ps. Lois Williams", room: "ST B" },
-        { hr: 2, code: "BIB153", name: "The Anointing", inst: RHB, room: "ST B" },
-        { hr: 3, code: "THE110", name: "Bible Doctrines", inst: "Dr. Raymond Cilliers", room: "ST B" },
-        { hr: 4, code: "BIB155", name: "Revival Studies Lab II", inst: RHB, room: "ST B" }
+        { hr: 1, code: "THE128", name: "Faith I", inst: "Dr. Eric & Dr. Jennifer Gonyon", room: "ST B" },
+        { hr: 2, code: "BIB231", name: "Matters of the Heart", inst: "Dr. Adonica Howard-Browne" + DVD, room: "ST B" },
+        { hr: 3, code: "BOT110", name: "Old Testament Survey", inst: "Dr. Allen Hawes", room: "ST B" },
+        { hr: 4, code: "BIB156", name: "Revival Studies Lab III", inst: RHB + DVD, room: "ST B" }
       ]},
       { days: "T/R", rows: [
-        { hr: 1, code: "BIB111", name: "Godly Character", inst: "Drs. Eric & Jennifer Gonyon", room: "ST B" },
-        { hr: 2, code: "BIB241", name: "Heavenly Vision", inst: RHB, room: "ST B" },
-        { hr: 3, code: "THE170", name: "This Present Glory", inst: "Dr. Raymond Cilliers", room: "ST B" },
-        { hr: 4, code: "BIB155", name: "Revival Studies Lab II", inst: RHB, room: "ST B" }
+        { hr: 1, code: "BIB140", name: "Authority of the Believer", inst: "Dr. Raymond Cilliers", room: "ST B" },
+        { hr: 2, code: "THE151", name: "Gifts of the Holy Spirit", inst: RHB + DVD, room: "ST B" },
+        { hr: 3, code: "THE125", name: "Prayer I", inst: "Dr. Raymond Cilliers", room: "ST B" },
+        { hr: 4, code: "BIB156", name: "Revival Studies Lab III", inst: RHB + DVD, room: "ST B" }
       ]}
     ]
   };
@@ -497,10 +502,10 @@
           id: "rbi2", label: "Year 2", name: "RBI 2", sub: "Home room CR 1",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "THE231", name: "Pauline Letters", inst: "Dr. Raymond Cilliers", room: "CR 1" },
-              { hr: 2, code: "THE252", name: "Call of God / Five Fold Ministry", inst: RHB, room: "CR 1" },
-              { hr: 3, code: "THE140", name: "Eschatology", inst: "Dr. Allen Hawes", room: "CR 1" },
-              { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: "Dr. Rodney Howard Browne", room: "ST B" }
+              { hr: 1, code: "BNT121", name: "The Gospels — Seeing Jesus as He Really Is", inst: "Ps. Shannon Gilbert", room: "CR 1" },
+              { hr: 2, code: "THE225", name: "Prayer II — Prayer Series", inst: RHB + DVD, room: "CR 1" },
+              { hr: 3, code: "PTH360", name: "Hermeneutics", inst: "Dr. Allen Hawes", room: "CR 1" },
+              labVII()
             ]},
             { days: "T/R", rows: coreTR("CR 1") }
           ]
@@ -509,35 +514,35 @@
           id: "rbi3", label: "Year 3", name: "RBI 3", sub: "Home room CR 4",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "PTH310", name: "Pastoral Care & Counseling", inst: "Ps. Shannon & Deanna Gilbert", room: "CR 4" },
-              { hr: 2, code: "THE252", name: "Call of God / Five Fold Ministry", inst: RHB, room: "CR 1" },
-              { hr: 3, code: "PTH261", name: "Homiletics II", inst: "Rev. Adrian Garcia", room: "CR 4" },
+              { hr: 1, code: "PTH235", name: "Ministry of the Evangelist", inst: "Ev. Merlin Calero", room: "CR 4" },
+              { hr: 2, code: "BIB312", name: "Acceleration: No Limits & No Boundaries", inst: RHB + DVD, room: "CR 4" },
+              { hr: 3, code: "PTH360", name: "Hermeneutics", inst: "Dr. Allen Hawes", room: "CR 1" },
               opsMWF("CR 4")
             ]},
             { days: "T/R", rows: opsTR() }
           ]
         },
         {
-          id: "rbi4", label: "Year 4 · Campus", name: "RBI 4 — On Campus", sub: "Quarter 2 · Longer sessions, five days a week",
+          id: "rbi4", label: "Year 4 · Campus", name: "RBI 4 — On Campus", sub: "Quarter 3 · Longer sessions, five days a week",
           notice: "Year 4 runs on its own clock: 1st session 9:00–1:00, 2nd 2:15–3:15, 3rd 3:30–4:30.",
           sessions: true,
           blocks: [
-            { days: "M/T/W/R/F", meta: "Quarter 2", rows: [
-              { hr: 1, code: "MIN4102", name: "Practical Ministry II", inst: RHB, room: "DEPT" },
-              { hr: 2, code: "THE4280", name: "Now Faith", inst: RHB, room: "CR 4" },
-              { hr: 3, code: "PTH4240", name: "Leadership in Ministry", inst: RHB, room: "CR 4" }
+            { days: "M/T/W/R/F", meta: "Quarter 3", rows: [
+              { hr: 1, code: "MIN4103", name: "Practical Ministry III", inst: RHB, room: "DEPT" },
+              { hr: 2, code: "THE4125", name: "Prayer Power", inst: RHB, room: "CR 4" },
+              { hr: 3, code: "THE4100", name: "Growing in Godly Character", inst: RHB, room: "CR 4" }
             ]}
           ]
         },
         {
-          id: "rbi4o", label: "Year 4 · Online", name: "RBI 4 — Online", sub: "Self-paced · Semester 3, August to December",
+          id: "rbi4o", label: "Year 4 · Online", name: "RBI 4 — Online", sub: "Self-paced · Semester 4, January to May",
           notice: "Coursework is self-paced through Populi. No fixed class hours.",
           sessions: true, selfPaced: true,
           blocks: [
-            { days: "Self-paced", meta: "3rd Qtr · Semester 3 · Aug–Dec", rows: [
-              { hr: 1, code: "MIN4101", name: "Practical Ministry I", inst: RHB, room: "POPULI" },
-              { hr: 2, code: "THE4600", name: "Demonology and Deliverance", inst: RHB, room: "POPULI" },
-              { hr: 3, code: "THE4700", name: "The Favor of God", inst: RHB, room: "POPULI" }
+            { days: "Self-paced", meta: "4th Qtr · Semester 4 · Jan–May", rows: [
+              { hr: 1, code: "MIN4104", name: "Practical Ministry IV", inst: "Dr. Martha Cabrera", room: "POPULI" },
+              { hr: 2, code: "PTH4240", name: "Leadership in Ministry", inst: RHB, room: "POPULI" },
+              { hr: 3, code: "THE4280", name: "Now Faith", inst: RHB, room: "POPULI" }
             ]}
           ]
         }
@@ -551,10 +556,10 @@
           id: "rsw2", label: "Year 2", name: "RSW 2", sub: "Home room CR 2",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "MUS222", name: "Vocal Lab II", inst: "Rev. Octavia Wilder", room: "CR 2" },
-              { hr: 2, code: "MUS232", name: "Songwriting II", inst: "Mr. Don Love", room: "CR 2" },
-              { hr: 3, code: "MUS164", name: "Psalmody I", inst: "Ps. Lois Williams", room: "CR 2" },
-              { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: "Dr. Rodney Howard Browne", room: "ST B" }
+              { hr: 1, code: "MUS146", name: "Live Sound, Productions, and Recording", inst: "Mr. Jake Pike", room: "CR 2" },
+              { hr: 2, code: "MUS169", name: "River Worship Project I", inst: "Mr. Don Love", room: "CR 2" },
+              { hr: 3, code: "MUS169", name: "River Worship Project I", inst: "Mr. Don Love", room: "CR 2" },
+              labVII()
             ]},
             { days: "T/R", rows: coreTR("CR 1") }
           ]
@@ -563,9 +568,9 @@
           id: "rsw3", label: "Year 3", name: "RSW 3", sub: "Home room CR 3",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "MUS263", name: "Worship Team Administration", inst: "Ms. Keziah-Grace Lopes", room: "CR 3" },
-              { hr: 2, code: "MUS235", name: "Songwriting IV", inst: "Mr. George / Ms. Keziah-Grace", room: "CR 3" },
-              { hr: 3, code: "MUS322", name: "Vocal Lab III", inst: "Rev. Octavia Wilder", room: "CR 3" },
+              { hr: 1, code: "MUS230", name: "Leadership in Worship", inst: "Ps. Chris Williams & Ms. Keziah-Grace Lopes", room: "CR 3" },
+              { hr: 2, code: "MUS266", name: "River Worship Project II", inst: "Mr. George Williams", room: "CR 3" },
+              { hr: 3, code: "MUS266", name: "River Worship Project II", inst: "Mr. George Williams", room: "CR 3" },
               opsMWF("CR 4")
             ]},
             { days: "T/R", rows: opsTR() }
@@ -578,24 +583,24 @@
       tracks: [
         YEAR_ONE,
         {
-          id: "rsg2", label: "Year 2", name: "RSG 2", sub: "Home room CR 5",
+          id: "rsg2", label: "Year 2", name: "RSG 2", sub: "Home room L - PIE",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "POS2100", name: "The Creature from Jekyll Island", inst: "Dr. KrisAnne Hall", room: "CR 5" },
-              { hr: 2, code: "HIS3100", name: "The Killing of Uncle Sam", inst: "Rev. David Larson", room: "CR 5" },
-              { hr: 3, code: "HIS2100", name: "Constitution I", inst: "Dr. KrisAnne Hall", room: "CR 5" },
-              { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: "Dr. Rodney Howard Browne", room: "ST B" }
+              { hr: 1, code: "AMH2100", name: "American History I", inst: "Dr. Allen Hawes", room: "L - PIE" },
+              { hr: 2, code: "POS2102", name: "Constitution II", inst: "Dr. KrisAnne Hall", room: "L - PIE" },
+              { hr: 3, code: "POP2100", name: "Local Laws, Ordinances & Ethics", inst: "Dr. KrisAnne Hall", room: "L - PIE" },
+              labVII()
             ]},
             { days: "T/R", rows: coreTR("CR 1") }
           ]
         },
         {
-          id: "rsg3", label: "Year 3", name: "RSG 3", sub: "Home room L - PIE",
+          id: "rsg3", label: "Year 3", name: "RSG 3", sub: "Home room CR 5",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "HIS3101", name: "Socialism Under the Microscope", inst: "Rev. Rachael Larson", room: "L - PIE" },
-              { hr: 2, code: "POS4100", name: "Contract and Constitutional Law", inst: "Dr. KrisAnne Hall", room: "L - PIE" },
-              { hr: 3, code: "POT2100", name: "Government and the Family", inst: "Ps. Shannon Gilbert", room: "L - PIE" },
+              { hr: 1, code: "POT3102", name: "Contemporary Issues in America", inst: "Dr. KrisAnne Hall", room: "CR 5" },
+              { hr: 2, code: "POT3100", name: "Leadership & Strategic Thinking", inst: "Ps. Shannon Gilbert", room: "CR 5" },
+              { hr: 3, code: "HIS4100", name: "Killing the Planet", inst: "Rev. Rachael Larson", room: "CR 5" },
               opsMWF("CR 4")
             ]},
             { days: "T/R", rows: opsTR() }
@@ -610,16 +615,16 @@
           id: "rbie1", label: "Año 1", name: "RBIE 1", sub: "Salón W BAL",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "PSY101-2", name: "Desarrollo Personal", inst: "Ps. Lois & Ps. Ismary Santana", room: "ST B" },
-              { hr: 2, code: "BIB153-2", name: "La Unción", inst: "Dr. Mark Cabrera", room: "W BAL" },
-              { hr: 3, code: "THE110-2", name: "Doctrinas Biblicas", inst: "Ps. Joshua Santana", room: "W BAL" },
-              { hr: 4, code: "BIB155-2", name: "Laboratorio II — Estudios de Avivamiento", inst: RHB, room: "ST B" }
+              { hr: 1, code: "THE128-2", name: "Fe I", inst: "Rev. Osiel Martinez", room: "W BAL" },
+              { hr: 2, code: "BIB231-2", name: "Asuntos del Corazón", inst: "Ps. Ismary Santana", room: "W BAL" },
+              { hr: 3, code: "BOT110-2", name: "Panorama del Antiguo Testamento", inst: "Rev. Adrian Garcia", room: "W BAL" },
+              { hr: 4, code: "BIB156-2", name: "Laboratorio III — Estudios de Avivamiento", inst: RHB, room: "ST B" }
             ]},
             { days: "T/R", rows: [
-              { hr: 1, code: "BIB241-2", name: "Visión del Cielo", inst: "Ps. Joshua Santana", room: "W BAL" },
-              { hr: 2, code: "BIB111-2", name: "Carácter Piadoso", inst: "Sra. Carmen Morales", room: "W BAL" },
-              { hr: 3, code: "THE170-2", name: "La Presente Gloria", inst: "Ps. Joshua Santana", room: "W BAL" },
-              { hr: 4, code: "BIB155-2", name: "Laboratorio II — Estudios de Avivamiento", inst: RHB, room: "ST B" }
+              { hr: 1, code: "BIB140-2", name: "La Autoridad del Creyente", inst: "Dr. Mark Cabrera", room: "W BAL" },
+              { hr: 2, code: "THE151-2", name: "Los Dones del Espíritu", inst: "Rev. Carolina Calero", room: "W BAL" },
+              { hr: 3, code: "THE125-2", name: "Oración I", inst: "Ps. Joshua Santana", room: "W BAL" },
+              { hr: 4, code: "BIB156-2", name: "Laboratorio III — Estudios de Avivamiento", inst: RHB + DVD, room: "ST B" }
             ]}
           ]
         },
@@ -627,16 +632,16 @@
           id: "rbie2", label: "Año 2", name: "RBIE 2", sub: "Salón S BAL",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "THE231-2", name: "Epístolas Paulinas", inst: "Rev. Joshua Aldape", room: "S BAL" },
-              { hr: 2, code: "BIB252-2", name: "El Llamado de Dios / Ministerio Quíntuple", inst: "Ps. Ismary Santana", room: "S BAL" },
-              { hr: 3, code: "THE140-2", name: "Escatología", inst: "Dr. Mark Cabrera", room: "S BAL" },
-              { hr: 4, code: "BIB 255-2", name: "Laboratorio VI — Estudios de Avivamiento", inst: RHB, room: "ST B" }
+              { hr: 1, code: "PTH360-2", name: "Hermenéutica", inst: "Rev. Adrian Garcia", room: "S BAL" },
+              { hr: 2, code: "THE225-2", name: "Oración II", inst: "Ps. Joshua Santana", room: "S BAL" },
+              { hr: 3, code: "BNT121-2", name: "Los Evangelios — Jesús Como Realmente Es", inst: "Rev. Joshua Aldape", room: "S BAL" },
+              { hr: 4, code: "BIB256-2", name: "Laboratorio VII — Estudios de Avivamiento", inst: RHB, room: "ST B" }
             ]},
             { days: "T/R", rows: [
-              { hr: 1, code: "PTH130-2", name: "Misiones", inst: "Ev. Merlin Calero", room: "S BAL" },
-              { hr: 2, code: "BIB253-2", name: "Estremeciendo las Naciones", inst: "Ps. Joshua Santana", room: "S BAL" },
-              { hr: 3, code: "THE251-2", name: "Mujeres en el Ministerio", inst: "Ps. Ismary Santana", room: "S BAL" },
-              { hr: 4, code: "BIB255-2", name: "Laboratorio VI — Estudios de Avivamiento", inst: RHB, room: "ST B" }
+              { hr: 1, code: "THE228-2", name: "Fe II", inst: "Ps. Ismary Santana", room: "S BAL" },
+              { hr: 2, code: "BIB230-2", name: "El Camino del Amor", inst: "Rev. Valeria Garcia", room: "S BAL" },
+              { hr: 3, code: "THE112-2", name: "Cristo el Sanador", inst: "Dr. Mark Cabrera", room: "S BAL" },
+              { hr: 4, code: "BIB256-2", name: "Laboratorio VII — Estudios de Avivamiento", inst: RHB, room: "ST B" }
             ]}
           ]
         },
@@ -644,14 +649,14 @@
           id: "rbie3", label: "Año 3", name: "RBIE 3", sub: "Salón N BAL",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "THE152-2", name: "El Fruto del Espiritu", inst: "Rev. Osiel Martinez", room: "N BAL" },
-              { hr: 2, code: "BIB252-2", name: "El Llamado de Dios / Ministerio Quíntuple", inst: "Ps. Ismary Santana", room: "S BAL" },
-              { hr: 3, code: "PTH310-2", name: "Cuidado Pastoral y Consejería", inst: "Ps. Joshua & Ismary Santana", room: "N BAL" },
-              { hr: 4, code: "MP372-2", name: "Ministry Operations Lab", inst: "Rev. Leslie Stone", room: "CR 4" }
+              { hr: 1, code: "PTH360-2", name: "Hermenéutica", inst: "Rev. Adrian Garcia", room: "S BAL" },
+              { hr: 2, code: "PTH235-2", name: "El Ministerio del Evangelista", inst: "Ev. Merlin Calero", room: "N BAL" },
+              { hr: 3, code: "BIB312-2", name: "Aceleración / Sin Límites, Sin Fronteras", inst: "Ps. Joshua Santana", room: "N BAL" },
+              { hr: 4, code: "MP373-2", name: "Laboratorio de Operaciones Ministeriales", inst: "Mr. Denny Ludwig", room: "CR 4" }
             ]},
             { days: "T/R", rows: [
-              { hr: 0, code: "MIN302-2", name: "Operaciones Ministeriales II", sub: "Runs across the day",
-                inst: "Dr. Martha Cabrera", room: "CR 4" }
+              { hr: 0, code: "MIN303-2", name: "Operaciones Ministeriales III", sub: "Todo el día, de 1ra a 4ta hora",
+                inst: "Varios Departamentos", room: "CR 4" }
             ]}
           ]
         }
@@ -665,10 +670,10 @@
           id: "rci2", label: "Year 2", name: "RCI 2", sub: "Home kitchen SB K",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "CUL 102", name: "Knife Skills", inst: "Mr. Austin Helmer", room: "SB K" },
-              { hr: 2, code: "HOS101", name: "Spirit of Excellence in the Hospitality Industry", inst: "Dr. Raymond Cilliers", room: "SB K" },
-              { hr: 3, code: "CUL103", name: "Stock / Soups / Sauces", inst: "Dr. Charne Cilliers", room: "SB K" },
-              { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: "Dr. Rodney Howard Browne", room: "ST B" }
+              { hr: 1, code: "CNT100", name: "Culinary Nutrition", inst: "Chef Austin Helmer", room: "SB K" },
+              { hr: 2, code: "CUL104", name: "Restaurant Stations & Purposes", inst: "Chef Austin Helmer", room: "SB K" },
+              { hr: 3, code: "CUL105", name: "Rice / Grains / Legumes", inst: "Chef Austin Helmer", room: "SB K" },
+              labVII()
             ]},
             { days: "T/R", rows: coreTR("CR 1") }
           ]
@@ -677,9 +682,9 @@
           id: "rci3", label: "Year 3", name: "RCI 3", sub: "Home kitchen L’Adon",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "CUL201", name: "Cheese", inst: "Dr. Charne Cilliers", room: "L’Adon" },
-              { hr: 2, code: "BUS201", name: "Restaurant Business", inst: "Dr. Charne Cilliers", room: "L’Adon" },
-              { hr: 3, code: "CUL211", name: "Agriculture", inst: "Mr. Israel Prieto", room: "L’Adon" },
+              { hr: 1, code: "CUL203", name: "Molecular Gastronomy", inst: "Chef Charne Cilliers", room: "L’Adon" },
+              { hr: 2, code: "CUL204", name: "The Art and Science of Eggs", inst: "Chef Charne Cilliers", room: "L’Adon" },
+              { hr: 3, code: "BUS210", name: "Marketing a Restaurant / Menu Composition", inst: "Chef Charne Cilliers", room: "L’Adon" },
               opsMWF("CR 4")
             ]},
             { days: "T/R", rows: opsTR() }
@@ -692,13 +697,13 @@
       tracks: [
         YEAR_ONE,
         {
-          id: "rsm2", label: "Year 2", name: "RSM 2", sub: "Home room R PIE",
+          id: "rsm2", label: "Year 2", name: "RSM 2", sub: "Home room ST C",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "PHT1101", name: "Photography 101", inst: "Ms. Crystal Seeger", room: "R PIE" },
-              { hr: 2, code: "MDS1100", name: "Media Team Systems & Operations", inst: "Ms. Zoriaya Saltos", room: "R PIE" },
-              { hr: 3, code: "FLM1101", name: "Film & Lighting 101", inst: "Rev. Ben Dickey", room: "R PIE" },
-              { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: RHB, room: "ST B" }
+              { hr: 1, code: "FLM1301", name: "Editing & Post-Production 101", inst: "Mr. Jameson Hightshoe", room: "ST C" },
+              { hr: 2, code: "MMC1100", name: "Podcast Studio / Radio Production", inst: "Mr. Jake Pike", room: "ST C" },
+              { hr: 3, code: "FLM1302", name: "Short Film Directing 101", inst: "Rev. Ben Dickey", room: "ST C" },
+              labVII()
             ]},
             { days: "T/R", rows: coreTR("CR 1") }
           ]
@@ -707,9 +712,9 @@
           id: "rsm3", label: "Year 3", name: "RSM 3", sub: "Home room ST D",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "MDS2100", name: "Leadership in Ministry", inst: "Rev. Ben Dickey", room: "ST D" },
-              { hr: 2, code: "MDS2102", name: "Message to Media", inst: "Mrs. Maria Hightshoe", room: "ST D" },
-              { hr: 3, code: "CAP2102", name: "Capstone Production", inst: "Ms. Elizabeth Davenport", room: "ST D" },
+              { hr: 1, code: "CAP2101", name: "Capstone Execution Course", inst: "Ms. Elizabeth Davenport", room: "ST D" },
+              { hr: 2, code: "MDS2103", name: "On-Camera Presence & Hosting", inst: "Rev. Ben Dickey", room: "ST D" },
+              { hr: 3, code: "", name: "Creative Campaigns & Outreach Strategy", inst: "Mr. Tony Geers", room: "ST D" },
               opsMWF("CR 4")
             ]},
             { days: "T/R", rows: opsTR() }
@@ -725,10 +730,10 @@
           id: "rai2", label: "Year 2", name: "RAI 2", sub: "Home shop AUTO CR",
           blocks: [
             { days: "M/W/F", rows: [
-              { hr: 1, code: "AER0201", name: "Steering & Suspension I", inst: "Mr. Jeff Klein", room: "AUTO CR" },
-              { hr: 2, code: "AER0202", name: "Steering & Suspension II", inst: "Ps. Joshua Santana", room: "AUTO CR" },
-              { hr: 3, code: "AER0200", name: "Applied Automotive Training II", inst: "Mr. Jeff Klein / Ps. Joshua", room: "AUTO CR" },
-              { hr: 4, code: "BIB255", name: "Revival Studies Lab VI", inst: RHB, room: "ST B" }
+              { hr: 1, code: "", name: "Heating & A/C II", inst: "Ps. Joshua Santana", room: "AUTO CR" },
+              { hr: 2, code: "AER0901", name: "Heating & A/C I", inst: "Mr. Jeff Klein", room: "AUTO CR" },
+              { hr: 3, code: "AER0300", name: "Applied Automotive Training III", inst: "Mr. Jeff Klein", room: "AUTO CR" },
+              labVII()
             ]},
             { days: "T/R", rows: coreTR("CR 1") }
           ]
@@ -788,7 +793,7 @@
      quarters, so both are listed. */
   var ROOM_ROUTABLE = {
     "ST B":1,"SB K":1,"ST D":1,"CR 1":1,"CR 2":1,"CR 3":1,"CR 4":1,"CR 5":1,
-    "N BAL":1,"W BAL":1,"S BAL":1,"L - PIE":1,"R - PIE":1,"R PIE":1
+    "N BAL":1,"W BAL":1,"S BAL":1,"L - PIE":1,"R - PIE":1,"R PIE":1,"ST C":1
   };
   function requestRoom(room){
     if (window.parent && window.parent !== window) {
@@ -816,7 +821,7 @@
       '<div class="row' + (live ? " now" : "") + '">' +
         '<div class="hour">' + hourCell + '</div>' +
         '<div class="titlecell">' +
-          '<span class="code">' + esc(row.code) + '</span>' +
+          (row.code ? '<span class="code">' + esc(row.code) + '</span>' : '') +
           '<div class="title">' + esc(row.name) +
             (row.tag ? '<span class="tag">' + esc(row.tag) + '</span>' : '') +
             (live ? '<span class="nowtag">Now</span>' : '') +

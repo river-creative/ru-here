@@ -1,5 +1,5 @@
 /* RIVER UNIVERSITY service worker: push notifications + light offline shell */
-const CACHE = 'ru-here-v4';
+const CACHE = 'ru-here-v5';
 const PRECACHE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 /* Standalone pages that live outside the app shell — the Spanish shell, plus the

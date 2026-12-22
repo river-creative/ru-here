@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>River University · Booklist · 2nd Quarter 2026–2027</title>
+<title>River University · Booklist · 3rd Quarter 2026–2027</title>
 <meta name="theme-color" content="#0F3952">
-<meta name="description" content="Every book you need this quarter. Find your school, your year, and what to buy. 2nd Quarter booklist for River University, 2026–2027.">
+<meta name="description" content="Every book you need this quarter. Find your school, your year, and what to buy. 3rd Quarter booklist for River University, 2026–2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -369,7 +369,7 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <p class="eyebrow"><span>River University</span><span class="dot"></span><span>Booklist</span><span class="dot"></span><span>2nd Quarter</span></p>
+    <p class="eyebrow"><span>River University</span><span class="dot"></span><span>Booklist</span><span class="dot"></span><span>3rd Quarter</span></p>
     <h1>Required Reading<span class="year">2026 &ndash; 2027</span></h1>
     <p class="kicker">Pick your school, then your year.<br>Every book you need this quarter &mdash; what to buy, what&rsquo;s already waiting for you in Populi.</p>
   </div>
@@ -425,57 +425,44 @@
   "use strict";
 
   var RHB = "Dr. Rodney Howard-Browne";
+  var HAGIN = "Kenneth E. Hagin";
 
   /* ---------------- shared blocks ----------------
      These courses repeat across schools. Defining them once keeps every
      school's list identical to the printed booklist. */
 
-  function missions() {
-    return { name: "Missions", books: [
-      { t: "The Book of Acts in the Bible", kind: "reading", plain: true,
-        note: "Read this Bible text alongside the course." }
+  function faithTwo() {
+    return { name: "Faith II", books: [
+      { t: "Bible Faith Study Course", a: HAGIN, isbn: "978-0892760831", note: "Chapters 1–16 and 18–19" }
     ]};
   }
-  function misiones() {
-    return { name: "Misiones", books: [
-      { t: "El libro de Hechos en la Biblia", kind: "reading", plain: true,
-        note: "Lea este texto bíblico junto con el curso." }
+  function loveWalk() {
+    return { name: "The Love Walk", books: [
+      { t: "The New Kind of Love", a: "E.W. Kenyon", isbn: "9781577700104" }
     ]};
   }
-  function shakingNations() {
-    return { name: "Shaking the Nations", books: [
-      { t: "“From the Heart” PDF’s", kind: "populi",
-        note: "Believing God to See the Nations Shaken; Asking God for Nations; Shaking the Nations; Jesus Has Sprinkled the Nations" },
-      { t: "Living in the Supernatural", a: RHB }
+  function christHealer() {
+    return { name: "Christ the Healer", books: [
+      { t: "Christ the Healer", a: "F.F. Bosworth", isbn: "0800794575", note: "2000 edition" }
     ]};
   }
-  function estremeciendo() {
-    return { name: "Estremeciendo las Naciones", books: [
-      { t: "“Desde el corazón” PDF’s", kind: "populi",
-        note: "Creyéndole a Dios para ver a las naciones sacudidas; Pídele a Dios las naciones; Sacudiendo las naciones; Jesús ha rociado a las naciones" },
-      { t: "Viviendo en lo Sobrenatural", a: RHB }
-    ]};
-  }
-  function womenInMinistry(name) {
-    return { name: name || "Women in Ministry", books: [
-      { t: "Yes, She Can Preach! When God Calls a Woman, Who Has the Right to Silence her?",
-        a: "Debbie Rich", price: 22.99 },
-      { t: "Covenant Woman", a: "Dr. Adonica Howard-Browne", note: "Chapters 6–8", price: 19.99 }
-    ]};
-  }
-  /* The second-year core every school shares. */
+  /* The second-year Tuesday/Thursday core every school shares. */
   function coreYearTwo() {
-    return [ missions(), shakingNations(), womenInMinistry() ];
+    return [ faithTwo(), loveWalk(), christHealer() ];
   }
-  function ministryOps(name) {
-    return { name: name || "Ministry Operations", books: [
-      { t: "Following God’s Plan for Your Life", a: "Kenneth E. Hagin",
-        isbn: "978-0892765195", price: 12.95 }
+  function hermeneutics() {
+    return { name: "Hermeneutics", books: [
+      { t: "Interpreting the Scriptures", a: "Kevin J. Conner and Ken Malmin", isbn: "978-0914936206" }
     ]};
   }
-  function callOfGod(name) {
-    return { name: name || "Call of God / Fivefold Ministry", books: [
-      { t: "The Call of God Minibook", a: "Dr. Rodney Howard Browne", price: 7.99 }
+  function ministryOps() {
+    return { name: "Ministry Operations III", books: [
+      { t: "How You Can Be Led by the Spirit of God", a: HAGIN, isbn: "9780892765416" }
+    ]};
+  }
+  function cia(name) {
+    return { name: name, books: [
+      { t: "Culinary Institute of America handbook", isbn: "978-1-119-49095-1" }
     ]};
   }
 
@@ -485,29 +472,23 @@
     name: "Foundation Year",
     sub: "RBI 1 · RSW 1 · RSG 1 · RCI 1 · RSM 1 · RAI 1 — one shared list",
     courses: [
-      { name: "Personal Development", books: [
-        { t: "Sowing in a Time of Famine", a: RHB, note: "Mini book", price: 2.49 },
-        { t: "God’s Top 10", a: RHB, note: "Mini book", price: 2.49 },
-        { t: "Online DISC© personality quiz", kind: "online", plain: true }
+      { name: "Faith I", books: [
+        { t: "Walking by Faith", a: HAGIN, isbn: "978-0892760688" }
       ]},
-      { name: "The Anointing", books: [
-        { t: "The Anointing", a: RHB, isbn: "B07JLH57VP", price: 24 }
+      { name: "Matters of the Heart", books: [
+        { t: "I Samuel, II Samuel, I Kings, II Kings and Proverbs in the Bible", kind: "reading", plain: true }
       ]},
-      { name: "Bible Doctrines", books: [
-        { t: "Bible Doctrines", a: "P.C. Nelson", isbn: "9780882438580", price: 6 }
+      { name: "Old Testament Survey", books: [
+        { t: "Old Testament Survey", a: "Kevin Conner & Ken Malmin", isbn: "9780914936213" }
       ]},
-      { name: "Godly Character", books: [
-        { t: "The Vow", a: RHB, price: 9.99 },
-        { t: "Righteous", a: RHB, price: 12 }
+      { name: "Authority of the Believer", books: [
+        { t: "The Believer’s Authority", a: HAGIN, isbn: "9780892764068" }
       ]},
-      { name: "Heavenly Vision", books: [
-        { t: "Walking in the Perfect Will of God", a: RHB, note: "Mini book", price: 2.49 },
-        { t: "Vision 2019 PDF’s", kind: "populi",
-          note: "Fulfilling Your Eternal Purpose; The Grace to Fulfill the Assignment; Your Fulfillment is in Your Assignment; Your Assignment" },
-        { t: "The Book of Acts in the Bible — Chapter 26", kind: "reading", plain: true }
+      { name: "Gifts of the Spirit", books: [
+        { t: "The Gifts of the Holy Spirit", a: RHB, isbn: "9781634436090" }
       ]},
-      { name: "This Present Glory", books: [
-        { t: "This Present Glory", a: RHB, isbn: "9781633153769", price: 20 }
+      { name: "Prayer I", books: [
+        { t: "Bible Prayer Study Course", a: HAGIN, isbn: "9780892760848" }
       ]}
     ]
   };
@@ -520,45 +501,47 @@
         {
           id: "rbi2", label: "Year 2", name: "RBI 2",
           courses: [
-            { name: "Pauline Letters", books: [
-              { t: "Thessalonians, Galatians, Corinthians, Romans, Ephesians, Philippians, Colossians and Philemon in the Bible",
-                kind: "reading", plain: true }
+            { name: "The Gospels — Seeing Jesus as He Really Is", books: [
+              { t: "Seeing Jesus As He Really Is", a: RHB, isbn: "9780785289708" },
+              { t: "The Gospels: Matthew, Mark, Luke and John in the Bible", kind: "reading", plain: true }
             ]},
-            callOfGod(),
-            { name: "Eschatology", books: [
-              { t: "The Book of Daniel in the Bible", kind: "reading", plain: true },
-              { t: "The Book of Revelation in the Bible", kind: "reading", plain: true }
-            ]}
+            { name: "Prayer II — Prayer Series", books: [
+              { t: "The Art of Prayer", a: HAGIN, isbn: "978-0892765188" },
+              { t: "The Complete Works of E.M. Bounds on Prayer", a: "E.M. Bounds", kind: "populi",
+                note: "2004 edition, Baker Books. Selected chapters posted on Populi — Book Two: ch. 2 & 4; Book Three: ch. 2 & 3; Book Four: ch. 2, 13, 14 & 15; Book Five: ch. 7; Book Six: ch. 5 & 7; Book Seven: ch. 4, 9 & 12" }
+            ]},
+            hermeneutics()
           ].concat(coreYearTwo())
         },
         {
           id: "rbi3", label: "Year 3", name: "RBI 3",
           courses: [
-            { name: "Pastoral Care & Counseling", books: [
-              { t: "The Pastoral Ministry", a: "Rhema Publishing", kind: "populi",
-                note: "Sections 1–7 only" },
-              { t: "Communion the Table of the Lord", a: RHB, price: 9.99 }
+            { name: "Ministry of the Evangelist", books: [
+              { t: "The Evangelist (Foundations of My Faith)", a: RHB, kind: "populi", note: "PDF in Populi" },
+              { t: "The Books of Mark, Acts and Ephesians in the Bible (KJV)", kind: "reading", plain: true }
             ]},
-            callOfGod(),
-            { name: "Homiletics II", books: [
-              { t: "Watch Your Mouth!", a: RHB, price: 5 }
+            { name: "Acceleration: No Limits and No Boundaries", books: [
+              { t: "The Book of Ephesians in the Bible", kind: "reading", plain: true },
+              { t: "From the Heart: Accelerate 2016", a: RHB, kind: "populi" }
             ]},
+            hermeneutics(),
             ministryOps()
           ]
         },
         {
           id: "rbi4", label: "Year 4", name: "RBI 4", sub: "On Campus",
           courses: [
-            { name: "Practical Ministry II", books: [
-              { t: "Think on These Things, Weekly Devotional", a: RHB, price: 11.99 }
+            { name: "Practical Ministry III", books: [
+              { t: "Think on These Things, Weekly Devotional", a: RHB, note: "Weeks 27–39" }
             ]},
-            { name: "Now Faith", books: [
-              { t: "Faith, Foolishness, or Presumption", a: "Dr. Frederick K.C. Price",
-                isbn: "978-188379862-8", kind: "populi" }
+            { name: "Prayer Power", books: [
+              { t: "Tongues: The Gateway to the Supernatural", a: RHB },
+              { t: "Mountain-Moving Prayer", a: RHB, note: "Mini book" }
             ]},
-            { name: "Leadership in Ministry", books: [
-              { t: "Leadership Principles — One Year Inspirational Calendar", a: RHB },
-              { t: "Leadership — From the Heart", kind: "populi" }
+            { name: "Growing in Godly Character", books: [
+              { t: "Will You Pay the Price?", a: RHB },
+              { t: "Righteous", a: RHB },
+              { t: "Reading material for Growing in Godly Character", kind: "populi", plain: true, note: "PDF posted in Populi" }
             ]}
           ]
         }
@@ -568,18 +551,8 @@
       id: "rsw", abbr: "RSW", name: "River School of Worship",
       tracks: [
         YEAR_ONE,
-        {
-          id: "rsw2", label: "Year 2", name: "RSW 2",
-          courses: [
-            { name: "Songwriting I", books: [
-              { t: "Writing Better Lyrics", a: "Pat Pattison", isbn: "978-1582975771", price: 12 }
-            ]}
-          ].concat(coreYearTwo())
-        },
-        {
-          id: "rsw3", label: "Year 3", name: "RSW 3",
-          courses: [ ministryOps() ]
-        }
+        { id: "rsw2", label: "Year 2", name: "RSW 2", courses: coreYearTwo() },
+        { id: "rsw3", label: "Year 3", name: "RSW 3", courses: [ ministryOps() ] }
       ]
     },
     {
@@ -589,33 +562,22 @@
         {
           id: "rsg2", label: "Year 2", name: "RSG 2",
           courses: [
-            { name: "Killing of Uncle Sam", books: [
-              { t: "The Killing of Uncle Sam", a: "Dr. Rodney Howard-Browne and Dr. Paul L. Williams",
-                isbn: "978-1640070974", price: 26.95 }
-            ]},
-            { name: "Creature from Jekyll Island", books: [
-              { t: "The Creature from Jekyll Island", a: "G. Edward Griffin",
-                isbn: "978-0912986456", price: 23 }
+            { name: "American History I", books: [
+              { t: "Visions of America: A History of the United States, Volume 1",
+                a: "Jennifer D. Keene, Saul Cornell and Edward T. O’Donnell", isbn: "9780205092673",
+                note: "The combined volume may be used — Volume 2 will be needed for American History II" }
             ]}
           ].concat(coreYearTwo())
         },
         {
           id: "rsg3", label: "Year 3", name: "RSG 3",
           courses: [
-            { name: "Socialism Under the Microscope", books: [
-              { t: "Socialism Under the Microscope", a: "Dr. Rodney Howard-Browne and Dr. Paul Williams",
-                isbn: "B083XVQLZ2", price: 14.95 },
-              { t: "Socialism Under the Microscope — Study Guide", note: "Purchase on revival.com",
-                price: 7.99, link: "https://revival.com", linkLabel: "revival.com" }
+            { name: "Leadership & Strategic Thinking", books: [
+              { t: "A Leader in the Making", a: "Joyce Meyer", isbn: "978-0446532051" }
             ]},
-            { name: "Contract and Constitutional Law", books: [
-              { t: "Constitutional Law: Principles and Policies, 6th edition", a: "Erwin Chemerinsky", price: 25 },
-              { t: "Criminal Law and Its Processes: Cases and Materials (Aspen Casebook Series), 9th Edition",
-                a: "Kadish, et al.", price: 13 }
-            ]},
-            { name: "Government and the Family", books: [
-              { t: "Politics According to the Bible", a: "Wayne Grudem",
-                isbn: "978-1543604696", price: 22 }
+            { name: "Killing the Planet", books: [
+              { t: "Killing the Planet", a: "Dr. Rodney Howard-Browne and Paul Williams", isbn: "978-1645720003" },
+              { t: "Killing the Planet — Study Guide" }
             ]},
             ministryOps()
           ]
@@ -626,66 +588,63 @@
       id: "rbie", abbr: "RBIE", name: "RBI en Español",
       tracks: [
         {
-          id: "rbie1", label: "Año 1", name: "RBIE 1",
+          id: "rbie1", label: "Año 1", name: "RBIE 1", lang: "es",
           courses: [
-            { name: "Desarrollo Personal", books: [
-              { t: "Sembrando en Tiempos de Escasez", a: RHB, note: "Mini libro", kind: "populi" },
-              { t: "Los 10 Mandamientos de Dios", a: RHB, note: "Mini libro", kind: "populi" }
+            { name: "Panorama del Antiguo Testamento", books: [
+              { t: "Panorama del Antiguo Testamento", kind: "populi", note: "Disponible en Populi" }
             ]},
-            { name: "La Unción", books: [
-              { t: "Cómo Aumentar y Transferir la Unción", a: RHB, kind: "populi" }
+            { name: "Asuntos del Corazón", books: [
+              { t: "I Samuel, II Samuel, I Reyes, II Reyes y Proverbios en la Biblia", kind: "reading", plain: true,
+                note: "Lea los libros en su totalidad" }
             ]},
-            { name: "Doctrinas Biblicas", books: [
-              { t: "Doctrinas Bíblicas", a: "P.C. Nelson", isbn: "978-0829705393", price: 8.90 }
+            { name: "Fe I", books: [
+              { t: "Nuevos Umbrales de Fe", a: HAGIN, isbn: "9780892761852" }
             ]},
-            { name: "Visión del Cielo", books: [
-              { t: "Visión 2019 PDF’s", kind: "populi",
-                note: "Cumpliendo tu Propósito Eterno; La Gracia para Cumplir la Asignación; Tu Cumplimiento está en tu Asignación" },
-              { t: "Hechos (en la Biblia) — Capítulo 26", kind: "reading", plain: true }
+            { name: "La Autoridad del Creyente", books: [
+              { t: "La Autoridad del Creyente", a: HAGIN, isbn: "9780892761067" }
             ]},
-            { name: "Carácter Piadoso", books: [
-              { t: "Notas y publicaciones en Populi", kind: "populi", plain: true }
+            { name: "Los Dones del Espíritu", books: [
+              { t: "Tocante a los Dones del Espíritu", a: HAGIN, isbn: "9780892761876" }
             ]},
-            { name: "La Presente Gloria", books: [
-              { t: "La Presente Gloria", a: RHB, kind: "populi" }
+            { name: "Oración I", books: [
+              { t: "La Oración Que Prevalece", a: HAGIN, isbn: "978-0892761869" }
             ]}
           ]
         },
         {
-          id: "rbie2", label: "Año 2", name: "RBIE 2",
+          id: "rbie2", label: "Año 2", name: "RBIE 2", lang: "es",
           courses: [
-            { name: "Epístolas Paulinas", books: [
-              { t: "Tesalonicenses, Gálatas, Corintios, Romanos, Efesios, Filipenses, Colosenses y Filemón en la Biblia",
-                kind: "reading", plain: true }
+            { name: "Cristo el Sanador", books: [
+              { t: "Cristo el Sanador", a: "F.F. Bosworth", isbn: "9789589269152" }
             ]},
-            { name: "El Llamado de Dios / Ministerio Quíntuple", books: [
-              { t: "El Llamado de Dios", a: RHB, kind: "populi" }
+            { name: "Oración II", books: [
+              { t: "El Arte de la Oración", a: HAGIN, isbn: "9780892761388" }
             ]},
-            { name: "Escatología", books: [
-              { t: "El libro de Daniel", kind: "reading", plain: true },
-              { t: "El libro de Apocalipsis (RVR1960)", kind: "reading", plain: true }
+            { name: "Los Evangelios — Jesús Como Realmente Es", books: [
+              { t: "Jesús Como Realmente Es", a: RHB, isbn: "987-9038-54-1", kind: "populi", note: "Disponible en Populi" },
+              { t: "Los Evangelios: Mateo, Marcos, Lucas y Juan en la Biblia", kind: "reading", plain: true }
             ]},
-            misiones(),
-            estremeciendo(),
-            { name: "Mujeres en el Ministerio", books: [
-              { t: "Mujer del Pacto", a: "Dra. Adonica Howard-Browne", kind: "populi" }
+            { name: "Fe II", books: [
+              { t: "Curso de Estudio de la Fe Bíblica (Bible Faith Study Course)", a: HAGIN,
+                note: "Lectura requerida: capítulos 1–16 y 18–19" }
+            ]},
+            { name: "El Camino del Amor", books: [
+              { t: "Un Nuevo Tipo de Amor", a: "Joyce Meyer", kind: "populi", note: "PDF traducido" }
             ]}
           ]
         },
         {
-          id: "rbie3", label: "Año 3", name: "RBIE 3",
+          id: "rbie3", label: "Año 3", name: "RBIE 3", lang: "es",
           courses: [
-            { name: "Cuidado Pastoral y Consejería", books: [
-              { t: "El Ministerio Pastoral", a: "Rhema Publishing", kind: "populi",
-                note: "Solo secciones 1–8" },
-              { t: "Comunión La Mesa del Señor", a: RHB }
+            { name: "El Ministerio del Evangelista", books: [
+              { t: "Los libros de Marcos, Hechos y Efesios en la Biblia", kind: "reading", plain: true }
             ]},
-            { name: "El Fruto del Espíritu", books: [
-              { t: "El Fruto del Espíritu", a: RHB, kind: "populi" }
+            { name: "Acelera / Sin Límites, Sin Fronteras", books: [
+              { t: "El libro de Efesios en la Biblia", kind: "reading", plain: true },
+              { t: "Desde el Corazón: Aceleración 2016", a: RHB, kind: "populi" }
             ]},
-            { name: "Operaciones Ministeriales I", books: [
-              { t: "Planes, Propósitos y Ejecuciones", a: "Kenneth E. Hagin",
-                isbn: "978-0892761326", price: 15.95 }
+            { name: "Operaciones Ministeriales III", books: [
+              { t: "Cómo Puede Ser Dirigido por el Espíritu de Dios", a: HAGIN, isbn: "978-0892761371" }
             ]}
           ]
         }
@@ -698,27 +657,24 @@
         {
           id: "rci2", label: "Year 2", name: "RCI 2",
           courses: [
-            { name: "Spirit of Excellence in the Hospitality Industry", books: [
-              { t: "The New Gold Standard", a: "Joseph A Michelli", isbn: "B0015DTUSE", price: 12.98 }
+            { name: "Culinary Nutrition", books: [
+              { t: "Culinary Institute of America handbook", isbn: "978-1-119-49095-1" },
+              { t: "Essentials of Nutrition for Chefs, Volume 3", kind: "instructor", plain: true, note: "Provided by the instructor" }
             ]},
-            { name: "Knife Skills 102", books: [
-              { t: "Culinary Institute of America handbook", isbn: "978-1-119-49095-1" }
-            ]},
-            { name: "Stock, Soups, Sauces", books: [
-              { t: "Culinary Institute of America handbook", isbn: "978-1-119-49095-1" }
-            ]}
+            cia("Restaurant Stations & Purposes"),
+            cia("Rice / Grains / Legumes")
           ].concat(coreYearTwo())
         },
         {
           id: "rci3", label: "Year 3", name: "RCI 3",
           courses: [
-            { name: "Cheese", books: [
-              { t: "The Oxford Companion to Cheese", a: "Dr. Catherine Donnelly", isbn: "978-0199330881" }
+            { name: "Molecular Gastronomy", books: [
+              { t: "Molecular Gastronomy: Scientific Cuisine Demystified", a: "Jose Sanchez", isbn: "9781118073865" }
             ]},
-            { name: "Agriculture", books: [
-              { t: "Food, Farming, and Faith", a: "Gary Fick", isbn: "978-0791473849" }
+            { name: "The Art and Science of Eggs", books: [
+              { t: "Egg: A Culinary Exploration of the World’s Most Versatile Ingredient", a: "Michael Ruhlman", isbn: "978-0316254069" }
             ]},
-            { name: "Restaurant Business", books: [
+            { name: "Marketing a Restaurant / Menu Composition", books: [
               { t: "The Restaurant Manager’s Handbook", a: "Douglas Robert Brown", isbn: "978-1620232637" }
             ]},
             ministryOps()
@@ -730,14 +686,8 @@
       id: "rsm", abbr: "RSM", name: "River School of Media",
       tracks: [
         YEAR_ONE,
-        {
-          id: "rsm2", label: "Year 2", name: "RSM 2",
-          courses: coreYearTwo()
-        },
-        {
-          id: "rsm3", label: "Year 3", name: "RSM 3",
-          courses: [ ministryOps() ]
-        }
+        { id: "rsm2", label: "Year 2", name: "RSM 2", courses: coreYearTwo() },
+        { id: "rsm3", label: "Year 3", name: "RSM 3", courses: [ ministryOps() ] }
       ]
     },
     {
@@ -747,9 +697,9 @@
         {
           id: "rai2", label: "Year 2", name: "RAI 2",
           courses: [
-            { name: "Steering & Suspension I, Steering & Suspension II, Applied Automotive Training II", books: [
-              { t: "ASE Study Guide A4 — Suspension and Steering", price: 30.95,
-                link: "https://motoragetraining.com/product/ase-study-guide-a4-suspension-and-steering/",
+            { name: "Heating & A/C I, Heating & A/C II", books: [
+              { t: "ASE Study Guide A7 — Heating and A/C Systems",
+                link: "https://motoragetraining.com/product/ase-study-guide-a7-heating-and-a-c-systems/",
                 linkLabel: "motoragetraining.com" }
             ]}
           ].concat(coreYearTwo())
@@ -787,7 +737,9 @@
       inPopuli: function (n) { return "<strong>" + n + "</strong> waiting in Populi"; },
       free: function (n) { return "<strong>" + n + "</strong> with nothing to buy"; },
       unpriced: function (n) { return "<strong>" + n + "</strong> not priced here"; },
-      caption: "Estimated total for new copies"
+      caption: "Estimated total for new copies",
+      titles: function (n) { return "<strong>" + n + "</strong> " + (n === 1 ? "title" : "titles") + " to buy"; },
+      noPrices: "Prices aren\u2019t listed this quarter \u2014 check the bookstore or Populi"
     },
     es: {
       populi: "Populi", instructor: "Instructor", reading: "Leer", online: "En l\u00ednea",
@@ -796,7 +748,9 @@
       inPopuli: function (n) { return "<strong>" + n + "</strong> " + (n === 1 ? "disponible" : "disponibles") + " en Populi"; },
       free: function (n) { return "<strong>" + n + "</strong> sin nada que comprar"; },
       unpriced: function (n) { return "<strong>" + n + "</strong> sin precio indicado"; },
-      caption: "Costo estimado de copias nuevas"
+      caption: "Costo estimado de copias nuevas",
+      titles: function (n) { return "<strong>" + n + "</strong> " + (n === 1 ? "t\u00edtulo" : "t\u00edtulos") + " para comprar"; },
+      noPrices: "Este trimestre no se indican precios \u2014 consulte la librer\u00eda o Populi"
     }
   };
   function str(lang) { return STR[lang] || STR.en; }
@@ -862,15 +816,18 @@
     });
 
     var L = str(t.lang);
-    var parts = [L.buy(buy)];
+    var parts = [];
+    /* The printed booklist carries no prices this quarter, so the dollar figure
+       would read "$0": count the titles instead and leave the amount out. */
+    if (buy) parts.push(L.buy(buy));
     if (populi) parts.push(L.inPopuli(populi));
     if (free) parts.push(L.free(free));
-    if (unpriced) parts.push(L.unpriced(unpriced));
+    if (unpriced) parts.push(buy ? L.unpriced(unpriced) : L.titles(unpriced));
 
     return '<div class="tally">' +
-      '<div class="amount"><span class="tilde">~</span>$' + money(total) + '</div>' +
+      (buy ? '<div class="amount"><span class="tilde">~</span>$' + money(total) + '</div>' : '') +
       '<div class="breakdown">' + parts.join(" &middot; ") + '</div>' +
-      '<div class="caption">' + L.caption + '</div>' +
+      (buy ? '<div class="caption">' + L.caption + '</div>' : '<div class="caption">' + L.noPrices + '</div>') +
     '</div>';
   }
 
